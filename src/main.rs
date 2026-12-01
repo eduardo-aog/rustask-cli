@@ -14,7 +14,7 @@ fn main() {
     const FILENAME: &str = "tasks.json";
     let complete_path = Path::new(PATH).join(FILENAME);
 
-    let task_manager: TaskManager = process::manager_initialization(PATH, &complete_path);
+    let task_manager: TaskManager = process::manager_init(PATH, &complete_path);
 
-    process::cli_logic(args, task_manager, &complete_path);
+    process::cli_process(args, task_manager, &complete_path);
 }

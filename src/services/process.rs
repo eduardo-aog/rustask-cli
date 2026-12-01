@@ -5,7 +5,7 @@ use crate::helpers::helpers::get_date_time;
 use std::fs;
 use std::path::PathBuf;
 
-pub fn manager_initialization(path: &str, complete_path: &PathBuf) -> TaskManager {
+pub fn manager_init(path: &str, complete_path: &PathBuf) -> TaskManager {
     match fs::create_dir_all(path) {
         Ok(x) => x,
         Err(e) => {
@@ -34,7 +34,7 @@ pub fn manager_initialization(path: &str, complete_path: &PathBuf) -> TaskManage
     return task_manager;
 }
 
-pub fn cli_logic(args: Arguments, mut task_manager: TaskManager, complete_path: &PathBuf) {
+pub fn cli_process(args: Arguments, mut task_manager: TaskManager, complete_path: &PathBuf) {
     match args.entity_type {
         Action::Create(task) => {
             let date: String = get_date_time();
